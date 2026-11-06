@@ -1,0 +1,46 @@
+[
+ {
+  "name": "ACCIDENT_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "NODE_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "NODE_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "AMG_X",
+  "type": "STRING"
+ },
+ {
+  "name": "AMG_Y",
+  "type": "STRING"
+ },
+ {
+  "name": "LGA_NAME",
+  "type": "STRING"
+ },
+ {
+  "name": "LGA_NAME_ALL",
+  "type": "STRING"
+ },
+ {
+  "name": "DEG_URBAN_NAME",
+  "type": "STRING"
+ },
+ {
+  "name": "LATITUDE",
+  "type": "STRING"
+ },
+ {
+  "name": "LONGITUDE",
+  "type": "STRING"
+ },
+ {
+  "name": "POSTCODE_CRASH",
+  "type": "STRING"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "ACCIDENT_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "PERSON_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "SEX",
+  "type": "STRING"
+ },
+ {
+  "name": "AGE_GROUP",
+  "type": "STRING"
+ },
+ {
+  "name": "INJ_LEVEL",
+  "type": "STRING"
+ },
+ {
+  "name": "INJ_LEVEL_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "SEATING_POSITION",
+  "type": "STRING"
+ },
+ {
+  "name": "HELMET_BELT_WORN",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_USER_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_USER_TYPE_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "LICENCE_STATE",
+  "type": "STRING"
+ },
+ {
+  "name": "TAKEN_HOSPITAL",
+  "type": "STRING"
+ },
+ {
+  "name": "EJECTED_CODE",
+  "type": "STRING"
+ }
+]

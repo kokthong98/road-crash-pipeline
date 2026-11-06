@@ -1,0 +1,150 @@
+[
+ {
+  "name": "ACCIDENT_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_YEAR_MANUF",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_DCA_CODE",
+  "type": "STRING"
+ },
+ {
+  "name": "INITIAL_DIRECTION",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_SURFACE_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_SURFACE_TYPE_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "REG_STATE",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_BODY_STYLE",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_MAKE",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_MODEL",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_POWER",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_TYPE_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_WEIGHT",
+  "type": "STRING"
+ },
+ {
+  "name": "CONSTRUCTION_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "FUEL_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_OF_WHEELS",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_OF_CYLINDERS",
+  "type": "STRING"
+ },
+ {
+  "name": "SEATING_CAPACITY",
+  "type": "STRING"
+ },
+ {
+  "name": "TARE_WEIGHT",
+  "type": "STRING"
+ },
+ {
+  "name": "TOTAL_NO_OCCUPANTS",
+  "type": "STRING"
+ },
+ {
+  "name": "CARRY_CAPACITY",
+  "type": "STRING"
+ },
+ {
+  "name": "CUBIC_CAPACITY",
+  "type": "STRING"
+ },
+ {
+  "name": "FINAL_DIRECTION",
+  "type": "STRING"
+ },
+ {
+  "name": "DRIVER_INTENT",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_MOVEMENT",
+  "type": "STRING"
+ },
+ {
+  "name": "TRAILER_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_COLOUR_1",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_COLOUR_2",
+  "type": "STRING"
+ },
+ {
+  "name": "CAUGHT_FIRE",
+  "type": "STRING"
+ },
+ {
+  "name": "INITIAL_IMPACT",
+  "type": "STRING"
+ },
+ {
+  "name": "LAMPS",
+  "type": "STRING"
+ },
+ {
+  "name": "LEVEL_OF_DAMAGE",
+  "type": "STRING"
+ },
+ {
+  "name": "TOWED_AWAY_FLAG",
+  "type": "STRING"
+ },
+ {
+  "name": "TRAFFIC_CONTROL",
+  "type": "STRING"
+ },
+ {
+  "name": "TRAFFIC_CONTROL_DESC",
+  "type": "STRING"
+ }
+]

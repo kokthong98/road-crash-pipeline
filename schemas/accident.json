@@ -1,0 +1,94 @@
+[
+ {
+  "name": "ACCIDENT_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "ACCIDENT_DATE",
+  "type": "STRING"
+ },
+ {
+  "name": "ACCIDENT_TIME",
+  "type": "STRING"
+ },
+ {
+  "name": "ACCIDENT_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "ACCIDENT_TYPE_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "DAY_OF_WEEK",
+  "type": "STRING"
+ },
+ {
+  "name": "DAY_WEEK_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "DCA_CODE",
+  "type": "STRING"
+ },
+ {
+  "name": "DCA_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "LIGHT_CONDITION",
+  "type": "STRING"
+ },
+ {
+  "name": "NODE_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_OF_VEHICLES",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_PERSONS_KILLED",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_PERSONS_INJ_2",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_PERSONS_INJ_3",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_PERSONS_NOT_INJ",
+  "type": "STRING"
+ },
+ {
+  "name": "NO_PERSONS",
+  "type": "STRING"
+ },
+ {
+  "name": "POLICE_ATTEND",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_GEOMETRY",
+  "type": "STRING"
+ },
+ {
+  "name": "ROAD_GEOMETRY_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "SEVERITY",
+  "type": "STRING"
+ },
+ {
+  "name": "SPEED_ZONE",
+  "type": "STRING"
+ },
+ {
+  "name": "RMA",
+  "type": "STRING"
+ }
+]

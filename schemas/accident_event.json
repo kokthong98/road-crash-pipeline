@@ -1,0 +1,54 @@
+[
+ {
+  "name": "ACCIDENT_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "EVENT_SEQ_NO",
+  "type": "STRING"
+ },
+ {
+  "name": "EVENT_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "EVENT_TYPE_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_1_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_1_COLL_PT",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_1_COLL_PT_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_2_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_2_COLL_PT",
+  "type": "STRING"
+ },
+ {
+  "name": "VEHICLE_2_COLL_PT_DESC",
+  "type": "STRING"
+ },
+ {
+  "name": "PERSON_ID",
+  "type": "STRING"
+ },
+ {
+  "name": "OBJECT_TYPE",
+  "type": "STRING"
+ },
+ {
+  "name": "OBJECT_TYPE_DESC",
+  "type": "STRING"
+ }
+]
