@@ -4,3 +4,4 @@ data/
 __pycache__/
 airflow/logs/
 airflow/.env
+airflow/config/airflow.cfg
