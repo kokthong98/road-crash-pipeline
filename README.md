@@ -1,7 +1,7 @@
 # Victorian Road Crash Pipeline
 
-**Status: in progress.** The raw load, staging layer, clean layer and automated checks work end to end.
-Airflow scheduling and a dashboard are next.
+**Status: in progress.** The pipeline (raw load, staging, clean layer, 19 automated checks) runs end to end and is
+scheduled monthly with Airflow in Docker. A dashboard and automatic file downloads are next.
 
 A data pipeline on Google BigQuery for Victorian road crash open data (about 202,000 crashes,
 2012-01-01 to 2026-02-28). Seven CSV tables are loaded untouched into a raw layer, cleaned
@@ -66,6 +66,25 @@ python3 src/load_raw.py && python3 src/run_sql.py
   or labelled in any year-by-year comparison.
 - **Reconciliation:** 3,642 fatalities counted from the person table equal the deaths summed in the crash table.
 
+## Scheduling with Airflow (Docker)
+
+`airflow/` holds Airflow's official Docker Compose setup (version 3.2.0), edited to share this project folder and the
+Google login read-only, to switch off the example DAGs, and to open the web page on localhost only.
+The DAG `airflow/dags/road_crash_monthly.py` runs `load_raw.py`, then `run_sql.py`, at 03:00 UTC on the 1st of every month.
+A failed task is retried once, only one run is allowed at a time, and the second task does not start if the first fails
+(a script that exits with code 1 means failure).
+
+```
+cd airflow
+docker compose up airflow-init     # first time only
+docker compose up -d
+# web page: http://localhost:8080 (local only)
+```
+
+Known limits of this learning setup: the BigQuery package is installed when the containers start (a custom image is the
+proper way); the containers use my own Google login (a production pipeline would use a service account with minimal
+permissions); the CSV files are placed in `data/raw/` by hand.
+
 ## Design decisions
 
 - Raw is loaded as text and never edited, so any layer can be rebuilt from it.
@@ -87,7 +106,8 @@ docs/       data notes and findings
 
 ## Roadmap
 
-- [ ] Airflow DAG (in Docker) to run the load and the SQL on a schedule, with failure alerts
+- [x] Airflow DAG (in Docker) runs the load and the SQL monthly
+- [ ] Failure alerts (for example email) and automatic download of the monthly CSVs
 - [ ] Person and vehicle summaries per crash in the clean layer
 - [ ] Dashboard (crashes by year, severity, conditions; Geelong vs Victoria)
 - [ ] `requirements.txt`, and retire the old manual check files in `sql/checks/`
