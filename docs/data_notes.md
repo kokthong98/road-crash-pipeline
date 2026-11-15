@@ -29,3 +29,9 @@ One car with 20 occupants looks suspicious; kept, not deleted. 74 blanks are val
 road_surface_cond / atmospheric_cond: ~1,070 and ~2,500 crashes have 2+ conditions; the same pair can appear in
 both orders (Dry + Wet / Wet + Dry; Fog + Raining / Raining + Fog), so SEQ does not mean "main condition".
 Clean layer: keep SEQ 0 as the main condition, add a "has more than one" flag.
+
+person/vehicle counts vs accident: 10 crashes (of 202,297) disagree.
+2 crashes list 1 fewer person than the accident row claims; 3 crashes claim 1 vehicle but have no vehicle rows;
+5 recent crashes (T2025...) list 1 more vehicle than claimed. Explains the totals exactly:
+persons 472,364 listed vs 472,366 claimed; vehicles 369,181 listed vs 369,179 claimed.
+Likely provisional or separately recorded counts. Tests allow a small tolerance (0.1% of crashes) instead of an exact match.
