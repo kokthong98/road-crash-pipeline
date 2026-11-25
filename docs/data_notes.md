@@ -35,3 +35,8 @@ person/vehicle counts vs accident: 10 crashes (of 202,297) disagree.
 5 recent crashes (T2025...) list 1 more vehicle than claimed. Explains the totals exactly:
 persons 472,364 listed vs 472,366 claimed; vehicles 369,181 listed vs 369,179 claimed.
 Likely provisional or separately recorded counts. Tests allow a small tolerance (0.1% of crashes) instead of an exact match.
+
+## Crashes with no vehicle rows
+10 crashes have no rows in the vehicle table. 7 of them claim 0 vehicles (consistent).
+3 claim 1 vehicle but none is listed (T20210022263, T20210022607, T20230009098).
+Vehicle flags are NULL (unknown) for all 10.

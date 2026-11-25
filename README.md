@@ -1,7 +1,19 @@
 # Victorian Road Crash Pipeline
 
-**Status: in progress.** The pipeline (raw load, staging, clean layer, 19 automated checks) runs end to end and is
-scheduled monthly with Airflow in Docker. A dashboard and automatic file downloads are next.
+## Status
+
+**Complete.** The pipeline loads raw Victorian road crash data into BigQuery,
+maps codes to meanings in reference tables, builds staging tables, and
+produces one clean table for analysis. 22 automated checks (row counts,
+unique keys, reconciliation, code and date checks, person and vehicle
+checks) run on every build, and Airflow in Docker schedules the whole thing
+monthly.
+
+## What it powers
+
+The clean table feeds a second project, an AI assistant that answers
+questions about the data in plain English using text-to-SQL and RAG:
+[road-crash-ai-assistant](https://github.com/kokthong98/road-crash-ai-assistant)
 
 A data pipeline on Google BigQuery for Victorian road crash open data (about 202,000 crashes,
 2012-01-01 to 2026-02-28). Seven CSV tables are loaded untouched into a raw layer, cleaned
