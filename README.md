@@ -1,5 +1,9 @@
 # Victorian Road Crash Pipeline
 
+A data pipeline on Google BigQuery for Victorian road crash open data (about 202,000 crashes,
+2012-01-01 to 2026-02-28). Seven CSV tables are loaded untouched into a raw layer, cleaned
+table by table in a staging layer, joined into one row per crash, and tested at every step.
+
 ## Status
 
 **Complete.** The pipeline loads raw Victorian road crash data into BigQuery,
@@ -15,9 +19,6 @@ The clean table feeds a second project, an AI assistant that answers
 questions about the data in plain English using text-to-SQL and RAG:
 [road-crash-ai-assistant](https://github.com/kokthong98/road-crash-ai-assistant)
 
-A data pipeline on Google BigQuery for Victorian road crash open data (about 202,000 crashes,
-2012-01-01 to 2026-02-28). Seven CSV tables are loaded untouched into a raw layer, cleaned
-table by table in a staging layer, joined into one row per crash, and tested at every step.
 
 ## Architecture
 
