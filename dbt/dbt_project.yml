@@ -24,9 +24,7 @@ models:
       +schema: crash_staging # models/staging/ -> BigQuery dataset crash_staging
     clean:
       +schema: crash_clean   # models/clean/   -> BigQuery dataset crash_clean
-    # NOTE: until macros/generate_schema_name.sql exists (step 3), dbt would join the
-    # profile's dataset and this name (e.g. crash_staging_crash_staging). Add the macro
-    # before building any model.
+    # Exact dataset names per target (dev adds _dbt): see macros/generate_schema_name.sql
 
 seeds:
   road_crash:
