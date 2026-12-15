@@ -1,0 +1,38 @@
+# dbt/profiles.yml
+# How dbt connects to BigQuery. No keys or passwords are stored here:
+# method "oauth" uses the login from `gcloud auth application-default login`
+# (in Airflow, the same login shared into the containers via GOOGLE_APPLICATION_CREDENTIALS).
+#
+# Two targets (two places to build into):
+#   dev  - the default. For trying things out. Writes to datasets ending in _dbt,
+#          so the real tables are never touched.
+#   prod - the real tables used by the AI assistant. Airflow runs `dbt build --target prod`.
+#
+# Run dbt from the dbt/ folder with:  dbt <command> --profiles-dir .
+# (or set DBT_PROFILES_DIR to this folder).
+
+road_crash:
+  target: dev
+  outputs:
+
+    dev:
+      type: bigquery
+      method: oauth
+      project: road-crash-pipeline
+      location: australia-southeast2
+      dataset: crash_staging_dbt         # default dataset; models set their own (see dbt_project.yml)
+      threads: 4                         # how many tables dbt may build at the same time
+      maximum_bytes_billed: 1000000000   # 1 GB: a query that would scan more fails instead of costing money
+      job_execution_timeout_seconds: 600 # give up on a query after 10 minutes
+      job_retries: 1                     # retry a query once if BigQuery has a passing problem
+
+    prod:
+      type: bigquery
+      method: oauth
+      project: road-crash-pipeline
+      location: australia-southeast2
+      dataset: crash_staging
+      threads: 4
+      maximum_bytes_billed: 1000000000
+      job_execution_timeout_seconds: 600
+      job_retries: 1
