@@ -1,0 +1,8 @@
+light_code,light_desc
+1,Day
+2,Dusk/dawn
+3,"Dark, street lights on"
+4,"Dark, street lights off"
+5,"Dark, no street lights"
+6,"Dark, street lights unknown"
+9,Unknown

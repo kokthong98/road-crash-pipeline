@@ -29,3 +29,11 @@ models:
 seeds:
   road_crash:
     +schema: crash_staging   # lookup tables sit next to the staging tables, as today
+    # Code columns must stay text: the raw columns they join to are text, and without this
+    # dbt would guess that '1' is a number and the joins in staging would fail.
+    ref_severity:            # severity words were worked out from the data; confirm against official docs
+      +column_types:
+        severity_code: string
+    ref_light_condition:     # light condition words come from the data dictionary
+      +column_types:
+        light_code: string
