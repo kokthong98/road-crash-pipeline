@@ -1,0 +1,57 @@
+# models/staging/_staging.yml
+# Tests for the staging models. Each test returns the bad rows; zero rows = pass.
+# The comment after each test names the check it replaces in sql/assertions/.
+
+version: 2
+
+models:
+  - name: stg_accident
+    description: One row per crash. Typed, tidy names, words for codes.
+    columns:
+      - name: accident_no
+        data_tests:
+          - unique        # keys_unique: stg_accident: accident_no unique
+      - name: accident_datetime
+        data_tests:
+          - not_null      # codes_and_dates: every crash has a valid date and time
+      - name: light_desc
+        data_tests:
+          - not_null      # codes_and_dates: no new light code (a code missing from ref_light_condition gives NULL)
+      - name: severity_desc
+        data_tests:
+          - not_null      # codes_and_dates: no new severity code (a code missing from ref_severity gives NULL)
+
+  - name: stg_node
+    description: One location row per crash (duplicates in raw node removed).
+    columns:
+      - name: accident_no
+        data_tests:
+          - unique        # keys_unique: stg_node: one location per crash
+
+  - name: stg_person
+    description: One row per person in a crash.
+    data_tests:
+      - unique_combination:     # keys_unique: stg_person: accident_no + person_id unique
+          arguments:
+            columns: [accident_no, person_id]
+
+  - name: stg_vehicle
+    description: One row per vehicle in a crash.
+    data_tests:
+      - unique_combination:     # keys_unique: stg_vehicle: accident_no + vehicle_id unique
+          arguments:
+            columns: [accident_no, vehicle_id]
+
+  - name: stg_road_surface_cond
+    description: One row per road surface condition recorded for a crash.
+    data_tests:
+      - unique_combination:     # keys_unique: stg_road_surface_cond: accident_no + seq unique
+          arguments:
+            columns: [accident_no, surface_cond_seq]
+
+  - name: stg_atmospheric_cond
+    description: One row per weather condition recorded for a crash.
+    data_tests:
+      - unique_combination:     # keys_unique: stg_atmospheric_cond: accident_no + seq unique
+          arguments:
+            columns: [accident_no, atmosph_cond_seq]

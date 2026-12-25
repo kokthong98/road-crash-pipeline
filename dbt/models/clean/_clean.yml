@@ -1,0 +1,12 @@
+# models/clean/_clean.yml
+# Tests for the clean model. Each test returns the bad rows; zero rows = pass.
+
+version: 2
+
+models:
+  - name: crash
+    description: One row per crash, with location, conditions and person/vehicle summaries joined in.
+    columns:
+      - name: accident_no
+        data_tests:
+          - unique        # keys_unique: crash (clean): accident_no unique (one row per crash)
