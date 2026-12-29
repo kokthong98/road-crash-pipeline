@@ -40,11 +40,14 @@ CSV files ──► column check ──► crash_raw ──► crash_staging ─
 
 ## Data source
 
-Victoria road crash data, Victorian Government open data (Transport Victoria):
-https://opendata.transport.vic.gov.au/dataset/victoria-road-crash-data
+Dataset: Victoria road crash data  
+Publisher: Department of Transport and Planning  
+Source: https://opendata.transport.vic.gov.au/dataset/victoria-road-crash-data  
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
 
-Licensed under Creative Commons Attribution (CC BY 4.0); check the dataset page for the exact
-attribution wording. The CSV files are not included in this repository.
+The CSV files are not included in this repository. This project cleans and joins the data
+(see Data quality findings); the results are my own and are not endorsed by the publisher.
 
 ## How to run
 

@@ -8,3 +8,4 @@ airflow/config/airflow.cfg
 dbt/.user.yml
 dbt/target/
 dbt/logs/
+.DS_Store
