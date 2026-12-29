@@ -1,6 +1,6 @@
 # models/staging/_staging.yml
 # Tests for the staging models. Each test returns the bad rows; zero rows = pass.
-# The comment after each test names the check it replaces in sql/assertions/.
+# The comment after each test names the old check it replaced (from sql/assertions/, removed in favour of these tests; see git history).
 
 version: 2
 

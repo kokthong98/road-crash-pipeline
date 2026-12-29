@@ -19,12 +19,12 @@
 --   5. Only the columns needed for the project are kept. Make, model, colour, weight etc. are left out
 --      on purpose (they can be added later from the raw table).
 --
--- EXPECTED RESULTS (see checks/stg_vehicle_checks.sql)
---   total_rows 369,180 (the raw CSV has 369,181 rows; 1 malformed row was skipped at load:
---                       ACCIDENT_NO T20250032572, vehicle B)
---   distinct_keys 369,180      -> every vehicle row is unique
+-- EXPECTED RESULTS (checked on every run by the dbt tests: tests/row_counts/, models/staging/_staging.yml)
+--   total_rows 369,181 = all raw rows. The malformed row (ACCIDENT_NO T20250032572, vehicle B)
+--                       is kept: the loader rewrites every CSV with standard quoting.
+--   distinct_keys 369,181      -> every vehicle row is unique
 --   year_null 38,571           = 7,184 blank + 31,386 zeros + 1 (the 3001)
---   damage_not_known 27,233    occupants_null 74 (blank in the source; allowed by the dictionary)
+--   damage_not_known 27,233    occupants_null 75 (blank in the source; allowed by the dictionary)
 -- =====================================================================
 
 SELECT
