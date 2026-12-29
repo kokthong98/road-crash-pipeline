@@ -1,0 +1,39 @@
+# dbt/dbt_project.yml
+# The dbt project: its name, where its files live, and how models are built.
+# dbt reads this file first on every run (dbt build, dbt test, ...).
+# Connection details (project, region, login) are in profiles.yml, not here.
+
+name: road_crash
+version: "1.0.0"
+config-version: 2
+profile: road_crash          # which entry in profiles.yml to use
+
+# Folders inside dbt/ (these are dbt's defaults, written out so they are easy to find).
+model-paths: ["models"]      # SELECT statements that become tables (staging, clean)
+seed-paths: ["seeds"]        # small hand-typed CSV lookup tables (light condition, severity)
+test-paths: ["tests"]        # checks that return the bad rows (zero rows = pass)
+macro-paths: ["macros"]      # reusable SQL snippets
+
+clean-targets: ["target"]    # what `dbt clean` deletes (dbt's compiled files)
+
+models:
+  road_crash:
+    +materialized: table     # every model is a real table, rebuilt in full each run
+                             # (the same as CREATE OR REPLACE TABLE in the old sql/ files)
+    staging:
+      +schema: crash_staging # models/staging/ -> BigQuery dataset crash_staging
+    clean:
+      +schema: crash_clean   # models/clean/   -> BigQuery dataset crash_clean
+    # Exact dataset names per target (dev adds _dbt): see macros/generate_schema_name.sql
+
+seeds:
+  road_crash:
+    +schema: crash_staging   # lookup tables sit next to the staging tables, as today
+    # Code columns must stay text: the raw columns they join to are text, and without this
+    # dbt would guess that '1' is a number and the joins in staging would fail.
+    ref_severity:            # severity words were worked out from the data; confirm against official docs
+      +column_types:
+        severity_code: string
+    ref_light_condition:     # light condition words come from the data dictionary
+      +column_types:
+        light_code: string

@@ -1,0 +1,5 @@
+severity_code,severity_desc
+1,Fatal
+2,Serious injury
+3,Other injury
+4,Non-injury

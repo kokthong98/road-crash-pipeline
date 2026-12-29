@@ -1,0 +1,30 @@
+# dbt/models/staging/_sources.yml
+# Tells dbt about the raw tables. dbt does not build these: src/load_raw.py loads them
+# from the CSV files (all columns as text, exactly as received).
+# Staging models read them with {{ source('crash_raw', '<table>') }} instead of typing
+# the full name `road-crash-pipeline.crash_raw.<table>`.
+# Sources always point at the real crash_raw dataset, for dev and prod alike
+# (generate_schema_name only changes where dbt WRITES, not where it reads raw data).
+
+version: 2
+
+sources:
+  - name: crash_raw
+    description: Victorian road crash CSVs loaded as received by src/load_raw.py. Never edited.
+    database: road-crash-pipeline   # the Google Cloud project
+    schema: crash_raw               # the BigQuery dataset
+    tables:
+      - name: accident
+        description: One row per crash (date, time, severity, speed zone, counts of people).
+      - name: person
+        description: One row per person in a crash (age group, sex, injury level, road user type).
+      - name: vehicle
+        description: One row per vehicle in a crash (type, year, damage, traffic control).
+      - name: node
+        description: Crash location. About two rows per crash, mostly exact copies.
+      - name: road_surface_cond
+        description: Road surface condition(s) per crash (Dry, Wet, ...). Some crashes have more than one.
+      - name: atmospheric_cond
+        description: Weather condition(s) per crash (Clear, Raining, ...). Some crashes have more than one.
+      - name: accident_event
+        description: Events within a crash. Loaded but not used by any model yet.
